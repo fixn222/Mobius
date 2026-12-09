@@ -3,6 +3,9 @@
   "notes": [
     { "id": "note1", "text": "Paris is the capital of France." },
     { "id": "note2", "text": "The currency of France is the Euro." },
-    { "id": "note3", "text": "France is known for its cuisine and wine." }
+    { "id": "note3", "text": "France is known for its cuisine and wine." },
+    { "id": "note4", "text": "The Great Wall of China is located in China." },
+    { "id": "note5", "text": "Sydney is a major city in Australia." },
+    { "id": "note6", "text": "The Moon orbits around the Earth." }
   ]
 }
