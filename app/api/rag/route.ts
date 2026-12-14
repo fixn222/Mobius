@@ -1,4 +1,3 @@
-import { error, log } from "console";
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 import { zodResponseFormat } from "openai/helpers/zod.mjs";
