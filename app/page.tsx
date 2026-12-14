@@ -10,20 +10,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, SendHorizonal } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-const page = () => {
-  const notes = [
-    "Use B-tree indexes on foreign keys in PostgreSQL to eliminate sequential table scans.",
-    "Always validate incoming webhook payloads with HMAC SHA-256 signatures before processing.",
-    "Cosine similarity measures the angle between two vectors, ignoring their magnitude.",
-    "Keep React Server Components pure and push interactive state down into small client islands.",
-    "When running local LLMs on 8GB RAM, stick to 4-bit quantized models under 4B parameters.",
-    "In Arch Linux, use pacman -Syu carefully and check Btrfs snapshots before kernel upgrades.",
-  ];
+import { getNotes, Note } from "./lib/helpers/note.helper";
 
+const page = () => {
   const [open, setOpen] = useState(false);
+  const [notes, setNotes] = useState<Note[]>([]);
+
+  useEffect(() => {
+    getNotes().then(setNotes).catch(console.error);
+  }, []);
+
+  console.log(notes);
+
   return (
     <main className="w-screen h-screen bg-black">
       <section className="flex justify-between p-3 mx-3 my-3">
@@ -36,10 +37,10 @@ const page = () => {
       <section className="flex flex-col items-center justify-center mt-5 px-4">
         {notes.map((note) => (
           <Card
-            key={note}
+            key={note._id}
             className="w-full max-w-[600px] my-3 bg-green-800/5 text-white border-2 border-green-400"
           >
-            <CardContent>{note}</CardContent>
+            <CardContent>{note.note}</CardContent>
           </Card>
         ))}
       </section>
