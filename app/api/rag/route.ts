@@ -8,8 +8,6 @@ const client = new OpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
 });
 
-console.log(process.env.OPENROUTER_API_KEY);
-
 const RagAnswerSchema = z.object({
   answer: z
     .string()
